@@ -43,7 +43,7 @@ function operate(num1, operator, num2) {
   }
 }
 
-function handleEquals() {
+function handleEquals(sign) {
   if (!calc.firstNumber || !calc.secondNumber) {
     return;
   }
@@ -53,7 +53,14 @@ function handleEquals() {
     Number(calc.secondNumber),
   );
   if (answer === "N/A") {
-    showDisplay.textContent = `Can't divide by 0`;
+    showDisplay.textContent = `${answer}`;
+  } else if (sign) {
+    const rounded = Math.round((answer + Number.EPSILON) * 100) / 100;
+    showDisplay.textContent = `${rounded}`;
+    calc.firstNumber = rounded;
+    calc.operator = sign;
+    calc.secondNumber = "";
+    calc.displayEquation = `${rounded}${sign}`;
   } else {
     const rounded = Math.round((answer + Number.EPSILON) * 100) / 100;
     showDisplay.textContent = `${rounded}`;
@@ -61,14 +68,14 @@ function handleEquals() {
   console.log(answer);
 }
 
-function handleDecimal(sign) {
+function handleDecimal(decimal) {
   if (!calc.operator && calc.firstNumber.includes(".")) {
     return;
   }
   if (calc.operator && calc.secondNumber.includes(".")) {
     return;
   } else {
-    handleNumber(sign);
+    handleNumber(decimal);
   }
 }
 
@@ -96,6 +103,8 @@ function handleOperator(op) {
   if (!calc.operator) {
     calc.operator = op;
     updateDisplay(op);
+  } else {
+    handleEquals(op);
   }
   console.log(`In handleOperator function ${calc.operator}`);
 }
