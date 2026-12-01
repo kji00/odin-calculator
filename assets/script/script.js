@@ -65,7 +65,6 @@ function handleEquals(sign) {
     const rounded = Math.round((answer + Number.EPSILON) * 100) / 100;
     showDisplay.textContent = `${rounded}`;
   }
-  console.log(answer);
 }
 
 function handleDecimal(decimal) {
@@ -83,19 +82,12 @@ function handleNumber(digit) {
   if (!calc.firstNumber) {
     calc.firstNumber = digit;
     updateDisplay(digit);
-    console.log(`In handleNumber firstNumber: ${calc.firstNumber}`);
   } else if (calc.firstNumber && !calc.operator) {
     calc.firstNumber += digit;
     updateDisplay(digit);
-    console.log(
-      `In handleNumber firstNumber with no operator: ${calc.firstNumber}`,
-    );
   } else if (calc.firstNumber && calc.operator) {
     calc.secondNumber += digit;
     updateDisplay(digit);
-    console.log(
-      `In handleNumber secondNumber with operator: ${calc.secondNumber}`,
-    );
   }
 }
 
@@ -106,7 +98,6 @@ function handleOperator(op) {
   } else {
     handleEquals(op);
   }
-  console.log(`In handleOperator function ${calc.operator}`);
 }
 
 function updateDisplay(value) {
@@ -130,7 +121,6 @@ function handleClick() {
       } else if (selection.equals) {
         handleEquals(selection.equals);
       } else if (selection.decimal) {
-        console.log(selection.decimal);
         handleDecimal(selection.decimal);
       } else if (selection.action) {
         updateDisplay(selection.action);
